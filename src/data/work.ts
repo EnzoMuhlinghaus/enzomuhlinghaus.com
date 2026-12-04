@@ -15,7 +15,7 @@ export const JOBS: Job[] = [
     place: 'Brevo · Captain Wallet acquisition · Paris, France (remote)',
   },
   { years: '2017 — 24', role: 'Senior Backend / Full Stack Engineer', place: 'Captain Wallet · startup · Paris, France' },
-  { years: '2016 — 17', role: 'Junior Web Developer', place: 'Batiactu Groupe · Paris, France' },
+  { years: '2016 — 17', role: 'Junior Web Developer', place: 'Batiactu Groupe · Valence, France' },
 ];
 
 /** The "in the toolbelt:" line under the career log. */
