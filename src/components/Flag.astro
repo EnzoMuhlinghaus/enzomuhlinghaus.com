@@ -1,7 +1,8 @@
 ---
-// Hand-drawn flag marks (Design System v2 §05 "marginalia"). Deliberately
-// simplified and tilted so they read as ink on paper — emoji flags would break
-// the aesthetic. Keyed by ISO-3166 alpha-2, plus 'SCT' for Scotland.
+// Miniature flag marks (Design System v2 §05 "marginalia"). Drawn as crisp
+// SVG flags with a warm ink palette and a subtle tilt so they sit naturally on
+// paper and polaroid mounts — emoji flags would break the aesthetic.
+// Keyed by ISO-3166 alpha-2, plus 'SCT' for Scotland.
 // Used by both the race journal rows and the travel polaroids.
 export type CountryCode = 'FR' | 'IT' | 'CA' | 'JP' | 'US' | 'PT' | 'ES' | 'GB' | 'SCT';
 
@@ -14,6 +15,7 @@ interface Props {
 
 const { country, width = 23, class: className } = Astro.props;
 const height = Math.round((width * 26) / 36);
+const clipId = `flag-${country}-${crypto.randomUUID().slice(0, 8)}`;
 
 const NAMES: Record<CountryCode, string> = {
   FR: 'France',
@@ -26,6 +28,17 @@ const NAMES: Record<CountryCode, string> = {
   GB: 'United Kingdom',
   SCT: 'Scotland',
 };
+
+// US flag stripe geometry: 13 equal stripes across the 20-unit flag height (y = 3..23).
+const US_STRIPE_H = 20 / 13;
+const US_RED_STRIPES = [0, 2, 4, 6, 8, 10, 12].map((i) => 3 + i * US_STRIPE_H);
+const US_CANTON_H = 7 * US_STRIPE_H;
+const US_STARS = [
+  // 3 rows of 4
+  ...[5.0, 8.38, 11.77].flatMap((cy) => [5.0, 8.0, 11.0, 14.0].map((cx) => ({ cx, cy }))),
+  // 2 staggered rows of 3
+  ...[6.69, 10.08].flatMap((cy) => [6.5, 9.5, 12.5].map((cx) => ({ cx, cy }))),
+];
 ---
 
 <svg
@@ -36,91 +49,137 @@ const NAMES: Record<CountryCode, string> = {
   role="img"
   aria-label={NAMES[country]}
 >
-  {
-    country === 'FR' && (
-      <>
-        <rect x="2" y="3" width="10" height="20" fill="#3a5a9a" opacity=".8" transform="rotate(-1 18 13)" />
-        <rect x="12" y="3" width="10" height="20" fill="#f6efdd" transform="rotate(-1 18 13)" />
-        <rect x="22" y="3" width="10" height="20" fill="#c1442e" opacity=".8" transform="rotate(-1 18 13)" />
-      </>
-    )
-  }
-  {
-    country === 'IT' && (
-      <>
-        <rect x="2" y="3" width="10" height="20" fill="#3d8f4f" opacity=".8" transform="rotate(-1 18 13)" />
-        <rect x="12" y="3" width="10" height="20" fill="#f6efdd" transform="rotate(-1 18 13)" />
-        <rect x="22" y="3" width="10" height="20" fill="#c1442e" opacity=".8" transform="rotate(-1 18 13)" />
-      </>
-    )
-  }
-  {
-    country === 'CA' && (
-      <>
-        <rect x="2" y="3" width="9" height="20" fill="#c1442e" opacity=".8" transform="rotate(-1 18 13)" />
-        <rect x="11" y="3" width="12" height="20" fill="#f6efdd" transform="rotate(-1 18 13)" />
-        <rect x="23" y="3" width="9" height="20" fill="#c1442e" opacity=".8" transform="rotate(-1 18 13)" />
-        <path
-          d="M17 8 L18.6 11 L21 10.4 L19.8 13.2 L21.6 15 L18.9 15.4 L18.7 18 L17 16 L15.3 18 L15.1 15.4 L12.4 15 L14.2 13.2 L13 10.4 L15.4 11 Z"
-          fill="#c1442e"
-          opacity=".85"
-        />
-      </>
-    )
-  }
-  {
-    country === 'JP' && (
-      <>
-        <rect x="2" y="3" width="30" height="20" fill="#f6efdd" stroke="#8b8271" stroke-width="1" transform="rotate(-1 18 13)" />
-        <circle cx="17" cy="13" r="5.5" fill="#c1442e" opacity=".85" />
-      </>
-    )
-  }
-  {
-    country === 'US' && (
-      <>
-        <rect x="2" y="3" width="30" height="20" fill="#f6efdd" stroke="#8b8271" stroke-width="1" transform="rotate(-1 18 13)" />
-        <path d="M2 8 H32 M2 13 H32 M2 18 H32" stroke="#c1442e" stroke-width="2" opacity=".7" transform="rotate(-1 18 13)" />
-        <rect x="2" y="3" width="13" height="10" fill="#3a5a9a" opacity=".82" transform="rotate(-1 18 13)" />
-      </>
-    )
-  }
-  {
-    country === 'PT' && (
-      <>
-        <rect x="2" y="3" width="12" height="20" fill="#3d8f4f" opacity=".8" transform="rotate(-1 18 13)" />
-        <rect x="14" y="3" width="18" height="20" fill="#c1442e" opacity=".8" transform="rotate(-1 18 13)" />
-        <circle cx="14" cy="13" r="4" fill="#f6efdd" stroke="#5a4c34" stroke-width="1.2" />
-      </>
-    )
-  }
-  {
-    country === 'ES' && (
-      <>
-        <rect x="2" y="4" width="30" height="6" fill="#c1442e" opacity=".8" transform="rotate(-1 18 13)" />
-        <rect x="2" y="10" width="30" height="7" fill="#e0b23a" opacity=".85" transform="rotate(-1 18 13)" />
-        <rect x="2" y="17" width="30" height="6" fill="#c1442e" opacity=".8" transform="rotate(-1 18 13)" />
-      </>
-    )
-  }
-  {
-    country === 'GB' && (
-      <>
-        <rect x="2" y="3" width="30" height="20" fill="#3a5a9a" opacity=".82" transform="rotate(-1 18 13)" />
-        <path d="M2 3 L32 23 M32 3 L2 23" stroke="#f6efdd" stroke-width="3.4" transform="rotate(-1 18 13)" />
-        <path d="M17 3 V23 M2 13 H32" stroke="#f6efdd" stroke-width="5.4" transform="rotate(-1 18 13)" />
-        <path d="M17 3 V23 M2 13 H32" stroke="#c1442e" stroke-width="2.6" transform="rotate(-1 18 13)" />
-      </>
-    )
-  }
-  {
-    country === 'SCT' && (
-      <>
-        <rect x="2" y="3" width="30" height="20" fill="#3a5a9a" opacity=".82" transform="rotate(-1 18 13)" />
-        <path d="M2 3 L32 23 M32 3 L2 23" stroke="#f6efdd" stroke-width="4" transform="rotate(-1 18 13)" />
-      </>
-    )
-  }
+  <defs>
+    <clipPath id={clipId}>
+      <rect x="3" y="3" width="30" height="20" rx="1.2" />
+    </clipPath>
+  </defs>
+
+  <g clip-path={`url(#${clipId})`}>
+    {
+      country === 'FR' && (
+        <>
+          <rect x="3" y="3" width="30" height="20" fill="#faf6eb" />
+          <rect x="3" y="3" width="10" height="20" fill="#1f3f7a" />
+          <rect x="23" y="3" width="10" height="20" fill="#c4322b" />
+        </>
+      )
+    }
+    {
+      country === 'IT' && (
+        <>
+          <rect x="3" y="3" width="30" height="20" fill="#faf6eb" />
+          <rect x="3" y="3" width="10" height="20" fill="#237a43" />
+          <rect x="23" y="3" width="10" height="20" fill="#c4322b" />
+        </>
+      )
+    }
+    {
+      country === 'CA' && (
+        <>
+          <rect x="3" y="3" width="30" height="20" fill="#faf6eb" />
+          <rect x="3" y="3" width="7.5" height="20" fill="#c4322b" />
+          <rect x="25.5" y="3" width="7.5" height="20" fill="#c4322b" />
+          {/* 11-point Canadian maple leaf centered at (18, 13) */}
+          <path
+            d="M18 6.8 L19.05 8.9 L19.95 8.5 L19.35 11.4 L21.2 9.8 L21.4 10.7 L23.3 10.3 L22.6 11.8 L23.4 12.3 L21.1 14.3 L21.4 15.1 L18.35 14.7 L18.45 18.6 L17.55 18.6 L17.65 14.7 L14.6 15.1 L14.9 14.3 L12.6 12.3 L13.4 11.8 L12.7 10.3 L14.6 10.7 L14.8 9.8 L16.65 11.4 L16.05 8.5 L16.95 8.9 Z"
+            fill="#c4322b"
+          />
+        </>
+      )
+    }
+    {
+      country === 'JP' && (
+        <>
+          <rect x="3" y="3" width="30" height="20" fill="#faf6eb" />
+          <circle cx="18" cy="13" r="6" fill="#be2b32" />
+        </>
+      )
+    }
+    {
+      country === 'US' && (
+        <>
+          <rect x="3" y="3" width="30" height="20" fill="#faf6eb" />
+          {US_RED_STRIPES.map((y) => (
+            <rect x="3" y={y} width="30" height={US_STRIPE_H} fill="#be312b" />
+          ))}
+          <rect x="3" y="3" width="13" height={US_CANTON_H} fill="#223b6e" />
+          {US_STARS.map(({ cx, cy }) => (
+            <circle cx={cx} cy={cy} r="0.6" fill="#faf6eb" />
+          ))}
+        </>
+      )
+    }
+    {
+      country === 'PT' && (
+        <>
+          <rect x="3" y="3" width="12" height="20" fill="#1d6f3d" />
+          <rect x="15" y="3" width="18" height="20" fill="#c4322b" />
+          <circle cx="15" cy="13" r="4.2" fill="#e5b82e" stroke="#9e7a18" stroke-width="0.6" />
+          <path
+            d="M13.2 10.6 H16.8 V13.6 C16.8 14.8 15.9 15.6 15 15.9 C14.1 15.6 13.2 14.8 13.2 13.6 Z"
+            fill="#c4322b"
+          />
+          <path
+            d="M13.9 11.3 H16.1 V13.4 C16.1 14.2 15.6 14.7 15 14.9 C14.4 14.7 13.9 14.2 13.9 13.4 Z"
+            fill="#faf6eb"
+          />
+          <circle cx="15" cy="13" r="0.6" fill="#1f3f7a" />
+        </>
+      )
+    }
+    {
+      country === 'ES' && (
+        <>
+          <rect x="3" y="3" width="30" height="5" fill="#c4322b" />
+          <rect x="3" y="8" width="30" height="10" fill="#e5b82e" />
+          <rect x="3" y="18" width="30" height="5" fill="#c4322b" />
+          {/* Simplified coat of arms on the hoist side */}
+          <path d="M10.4 10.3 H13.6 L13.1 11.3 H10.9 Z" fill="#c4322b" />
+          <path
+            d="M10.5 11.4 H13.5 V13.7 C13.5 14.7 12.8 15.3 12 15.6 C11.2 15.3 10.5 14.7 10.5 13.7 Z"
+            fill="#c4322b"
+            stroke="#8a6815"
+            stroke-width="0.4"
+          />
+          <rect x="12" y="11.6" width="1.3" height="1.8" fill="#faf6eb" />
+          <rect x="10.7" y="13.4" width="1.3" height="1.5" fill="#e5b82e" />
+        </>
+      )
+    }
+    {
+      country === 'GB' && (
+        <>
+          <rect x="3" y="3" width="30" height="20" fill="#1b3872" />
+          <path d="M3 3 L33 23 M33 3 L3 23" stroke="#faf6eb" stroke-width="4.2" />
+          <path d="M3 3 L33 23 M33 3 L3 23" stroke="#c4322b" stroke-width="1.6" />
+          <path d="M18 3 V23 M3 13 H33" stroke="#faf6eb" stroke-width="6.4" />
+          <path d="M18 3 V23 M3 13 H33" stroke="#c4322b" stroke-width="3.6" />
+        </>
+      )
+    }
+    {
+      country === 'SCT' && (
+        <>
+          <rect x="3" y="3" width="30" height="20" fill="#1e5aa8" />
+          <path d="M3 3 L33 23 M33 3 L3 23" stroke="#faf6eb" stroke-width="3.6" />
+        </>
+      )
+    }
+  </g>
+
+  {/* Crisp border so white stripes/fields read cleanly on both white mounts and cream paper */}
+  <rect
+    x="3"
+    y="3"
+    width="30"
+    height="20"
+    rx="1.2"
+    fill="none"
+    stroke="#2e2517"
+    stroke-opacity="0.24"
+    stroke-width="0.8"
+  />
 </svg>
 
 <style>
